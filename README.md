@@ -32,7 +32,7 @@ A voice-first assistant for ASHA community health workers recording pregnancy ho
 | [Resume-JD Matcher (QLoRA)](https://github.com/Kushagra514/fine_tuning) | Phi-2 (2.7B) fine-tuned with 4-bit QLoRA on 400 synthetic resume-job pairs. Scores are against synthetic references, so real-world accuracy is untested. | PEFT/TRL, bitsandbytes, ROUGE, BERTScore |
 | [Prompt-injection work on a RAG pipeline](https://github.com/Kushagra514/rag-pipeline-extension) | A fork I'm extending to study how guardrails and answer evaluation handle prompt injection and ungrounded answers. | FastAPI, FAISS, RAGAS |
 
-I also have reinforcement learning and robotics work: [DQN on a grid world](https://github.com/Kushagra514/RL-grid-world-DQN), a [SAC + PID five-bar rover suspension in Gazebo](https://github.com/Kushagra514/Autonomous-Five-Bar-Suspension-SAC), and [backpropagation from scratch](https://github.com/Kushagra514/Backpropagation-from-scratch-Rumelhart-Hinton-Williams-1986-).
+Smaller learning projects: [backpropagation from scratch](https://github.com/Kushagra514/Backpropagation-from-scratch-Rumelhart-Hinton-Williams-1986-) (hand-derived gradients, checked against PyTorch autograd), a [GridWorld environment](https://github.com/Kushagra514/RL-grid-world-DQN) that I'm building toward a from-scratch DQN (in progress), and a [ROS 2 learning log](https://github.com/Kushagra514/Ros-Implementations) (URDF, RViz, custom nodes, lidar).
 
 ## Skills
 
