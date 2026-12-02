@@ -6,9 +6,10 @@ I'm currently digging into **LLM security**: prompt injection, guardrails, and h
 
 ## Experience
 
-- **ROS and Simulation Intern, Spaceborn** (Oct 2026 – present, remote). Working on the Monarch robot simulation: natural walking, obstacle avoidance and sorting on a Unitree H1 humanoid in simulation.
+- **ROS and Simulation Intern, Spaceborn** (Oct 2026 – present, remote).
+  - Monarch robot simulation: natural walking, obstacle avoidance and sorting on a Unitree H1 humanoid in simulation.
+  - DERYK Beyond Intelligence trajectory prediction: built a reproducible evaluation pipeline across three datasets (simulator, nuScenes mini, CDrone), with a shared data format and exporters and leakage-safe temporal windows. Benchmarked a constant-velocity baseline against a residual MLP and a graph neural network; the baseline won on every dataset and horizon, so no learned model was promoted. Private repo; happy to walk through it.
 - **Founding Team Member, Vyavahaar** (Oct 2026 – present, remote). Voice-first Android app and FastAPI backend for senior citizens, with Hindi and English voice commands, a one-tap 112 SOS button, and CI. [Code](https://github.com/Kushagra514/Vyavahaar)
-- **Trajectory prediction, DERYK Beyond Intelligence.** Built a reproducible evaluation pipeline across three datasets (simulator, nuScenes mini, CDrone): a shared data format and exporters, leakage-safe temporal windows, and a benchmark of a constant-velocity baseline against a residual MLP and a graph neural network. The baseline won on every dataset and horizon, so no learned model was promoted. Private repo; happy to walk through it.
 - **AI/ML Intern, LettrBlack** (Nov 2025 – Feb 2026, remote). Explored the team's AI/ML work as a beginner, learning the tools and workflow.
 
 ## Featured project
