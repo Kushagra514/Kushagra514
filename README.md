@@ -1,3 +1,29 @@
-State? This? State? It ain't.
+# Hi, I'm Kushagra Tewari
 
-Hit the road, dude. This ain't no state property. It's private property.
+B.E. student in **Robotics & Artificial Intelligence** at Dayanand Sagar College of Engineering, Bengaluru (2024–2028). I build ML, LLM and RAG systems in Python and PyTorch, and I'm looking for **AI/ML and software engineering internships**.
+
+I'm currently digging into **LLM security**: prompt injection, guardrails, and how to measure hallucination and retrieval quality in RAG systems.
+
+## Projects
+
+| Project | What it is | Stack |
+|---|---|---|
+| [RAG + Tool-Using AI Agent](https://github.com/Kushagra514/RAG-Tool-using-AI-Agent-from-scratch) | PDF ingestion, chunking and FAISS vector search, with LLM function calling over document search, web search and a calculator. Has short-term and semantic long-term memory. CLI only, no reranking or evaluation yet. | Python, FAISS, Sentence Transformers, Groq |
+| [Resume-JD Matcher (QLoRA)](https://github.com/Kushagra514/fine_tuning) | Phi-2 (2.7B) fine-tuned with 4-bit QLoRA on 400 synthetic resume-job pairs. Scores are against synthetic references, so real-world accuracy is untested. | PEFT/TRL, bitsandbytes, ROUGE, BERTScore |
+| [ResNet vs Plain CNNs from scratch](https://github.com/Kushagra514/Resnet-from-scratch-He-et-al.-2016-CVPR-) | Reproducing the degradation problem from He et al. (2016) on CIFAR-10 at depths 20, 32 and 50, with ablations and write-ups. Shorter training than the paper, so absolute accuracy is lower. | PyTorch |
+| [Prompt-injection work on a RAG pipeline](https://github.com/Kushagra514/rag-pipeline-extension) | A fork I'm extending to study how guardrails and answer evaluation handle prompt injection and ungrounded answers. | FastAPI, FAISS, RAGAS |
+
+I also have reinforcement learning and robotics work: [DQN on a grid world](https://github.com/Kushagra514/RL-grid-world-DQN), a [SAC + PID five-bar rover suspension in Gazebo](https://github.com/Kushagra514/Autonomous-Five-Bar-Suspension-SAC), and [backpropagation from scratch](https://github.com/Kushagra514/Backpropagation-from-scratch-Rumelhart-Hinton-Williams-1986-).
+
+## Skills
+
+- **Languages:** Python, C++, Java, C, JavaScript, SQL
+- **ML / DL:** PyTorch, scikit-learn, CNNs, LLM fine-tuning (QLoRA, Hugging Face PEFT/TRL)
+- **GenAI / retrieval:** RAG, FAISS, Sentence Transformers, embeddings, LLM evaluation (ROUGE, BERTScore, RAGAS)
+- **Tools:** FastAPI, Docker, REST APIs, Linux, Git, ROS 2
+
+## Elsewhere
+
+- Problem solving: 1,200+ problems across LeetCode, CodeChef, Codeforces and GeeksforGeeks, 53 contests ([Codolio profile](https://codolio.com/profile/Kushu_12))
+- LinkedIn: [kushagra-tewari](https://www.linkedin.com/in/kushagra-tewari-536a92332)
+- Email: kushagratewari.eng@gmail.com
