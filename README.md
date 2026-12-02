@@ -4,13 +4,23 @@ B.E. student in **Robotics & Artificial Intelligence** at Dayanand Sagar College
 
 I'm currently digging into **LLM security**: prompt injection, guardrails, and how to measure hallucination and retrieval quality in RAG systems.
 
-## Projects
+## Featured project
+
+### [ASHA Voice Copilot](https://github.com/Kaushik142006/ASHA-Voice-Copilot) (team project, 57 of my commits as top contributor)
+A voice-first assistant for ASHA community health workers recording pregnancy home visits. She speaks the visit in Hindi, Marathi, Kannada, Tamil or English, confirms the readings, and deterministic rules flag the visit as Normal, Refer or Urgent. Refer and Urgent visits reach the supervising ANM's dashboard right away, and Telegram when configured. It flags only and does not diagnose; it is a hackathon prototype built on fictional data.
+
+- Risk levels always come from a rule engine. AI services only turn speech into text, text into fields, and questions into search filters.
+- Offline-first: drafts and confirmed visits are stored in IndexedDB and uploaded later without creating duplicates.
+- 334 automated tests, CI with a keyless Docker smoke test, and a one-command `docker compose up` demo.
+- Stack: TypeScript, Docker, Gnani speech, Sarvam AI, Supabase, Telegram.
+
+## More projects
 
 | Project | What it is | Stack |
 |---|---|---|
+| [ResNet vs Plain CNNs from scratch](https://github.com/Kushagra514/Resnet-from-scratch-He-et-al.-2016-CVPR-) | Reproducing the degradation problem from He et al. (2016) on CIFAR-10 at depths 20, 32 and 50, with ablations and write-ups. Shorter training than the paper, so absolute accuracy is lower. | PyTorch |
 | [RAG + Tool-Using AI Agent](https://github.com/Kushagra514/RAG-Tool-using-AI-Agent-from-scratch) | PDF ingestion, chunking and FAISS vector search, with LLM function calling over document search, web search and a calculator. Has short-term and semantic long-term memory. CLI only, no reranking or evaluation yet. | Python, FAISS, Sentence Transformers, Groq |
 | [Resume-JD Matcher (QLoRA)](https://github.com/Kushagra514/fine_tuning) | Phi-2 (2.7B) fine-tuned with 4-bit QLoRA on 400 synthetic resume-job pairs. Scores are against synthetic references, so real-world accuracy is untested. | PEFT/TRL, bitsandbytes, ROUGE, BERTScore |
-| [ResNet vs Plain CNNs from scratch](https://github.com/Kushagra514/Resnet-from-scratch-He-et-al.-2016-CVPR-) | Reproducing the degradation problem from He et al. (2016) on CIFAR-10 at depths 20, 32 and 50, with ablations and write-ups. Shorter training than the paper, so absolute accuracy is lower. | PyTorch |
 | [Prompt-injection work on a RAG pipeline](https://github.com/Kushagra514/rag-pipeline-extension) | A fork I'm extending to study how guardrails and answer evaluation handle prompt injection and ungrounded answers. | FastAPI, FAISS, RAGAS |
 
 I also have reinforcement learning and robotics work: [DQN on a grid world](https://github.com/Kushagra514/RL-grid-world-DQN), a [SAC + PID five-bar rover suspension in Gazebo](https://github.com/Kushagra514/Autonomous-Five-Bar-Suspension-SAC), and [backpropagation from scratch](https://github.com/Kushagra514/Backpropagation-from-scratch-Rumelhart-Hinton-Williams-1986-).
