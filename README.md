@@ -4,6 +4,13 @@ B.E. student in **Robotics & Artificial Intelligence** at Dayanand Sagar College
 
 I'm currently digging into **LLM security**: prompt injection, guardrails, and how to measure hallucination and retrieval quality in RAG systems.
 
+## Experience
+
+- **ROS and Simulation Intern, Spaceborn** (Oct 2026 – present, remote). Working on the Monarch robot simulation: natural walking, obstacle avoidance and sorting on a Unitree H1 humanoid in simulation.
+- **Founding Team Member, Vyavahaar** (Oct 2026 – present, remote). Voice-first Android app and FastAPI backend for senior citizens, with Hindi and English voice commands, a one-tap 112 SOS button, and CI. [Code](https://github.com/Kushagra514/Vyavahaar)
+- **Trajectory prediction, DERYK Beyond Intelligence.** Built a reproducible evaluation pipeline across three datasets (simulator, nuScenes mini, CDrone): a shared data format and exporters, leakage-safe temporal windows, and a benchmark of a constant-velocity baseline against a residual MLP and a graph neural network. The baseline won on every dataset and horizon, so no learned model was promoted. Private repo; happy to walk through it.
+- **AI/ML Intern, LettrBlack** (Nov 2025 – Feb 2026, remote). Explored the team's AI/ML work as a beginner, learning the tools and workflow.
+
 ## Featured project
 
 ### [ASHA Voice Copilot](https://github.com/Kaushik142006/ASHA-Voice-Copilot) (team project, 57 of my commits as top contributor)
@@ -18,6 +25,7 @@ A voice-first assistant for ASHA community health workers recording pregnancy ho
 
 | Project | What it is | Stack |
 |---|---|---|
+| [Team NEXEN: rainfall post-processing (SIH 2026)](https://team-nexe.onrender.com/) | Smart India Hackathon system that classifies the daily weather regime, then routes each forecast to a matching bias-correction model. 928K+ grid-day rows over 109 districts, chronological split with no leakage, 92.87% regime-classifier accuracy on the held-out test set. Live dashboard is a historical backtest, not an operational system. | Python, LightGBM |
 | [ResNet vs Plain CNNs from scratch](https://github.com/Kushagra514/Resnet-from-scratch-He-et-al.-2016-CVPR-) | Reproducing the degradation problem from He et al. (2016) on CIFAR-10 at depths 20, 32 and 50, with ablations and write-ups. Shorter training than the paper, so absolute accuracy is lower. | PyTorch |
 | [RAG + Tool-Using AI Agent](https://github.com/Kushagra514/RAG-Tool-using-AI-Agent-from-scratch) | PDF ingestion, chunking and FAISS vector search, with LLM function calling over document search, web search and a calculator. Has short-term and semantic long-term memory. CLI only, no reranking or evaluation yet. | Python, FAISS, Sentence Transformers, Groq |
 | [Resume-JD Matcher (QLoRA)](https://github.com/Kushagra514/fine_tuning) | Phi-2 (2.7B) fine-tuned with 4-bit QLoRA on 400 synthetic resume-job pairs. Scores are against synthetic references, so real-world accuracy is untested. | PEFT/TRL, bitsandbytes, ROUGE, BERTScore |
