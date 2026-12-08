@@ -2,13 +2,11 @@
 
 <img src="assets/banner.svg" alt="Kushagra Tewari: I build ML systems end to end" width="100%">
 
-<br>
-
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-kushagra--tewari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kushagra-tewari-536a92332)
 [![Email](https://img.shields.io/badge/Email-kushagratewari.eng%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:kushagratewari.eng@gmail.com)
-[![Codolio](https://img.shields.io/badge/Codolio-Kushu__12-1f6feb?style=for-the-badge)](https://codolio.com/profile/Kushu_12)
+[![Codolio](https://img.shields.io/badge/Codolio-Kushu__12-ffc233?style=for-the-badge&labelColor=07090d)](https://codolio.com/profile/Kushu_12)
 
-**[Flagship](#-flagship-ringbreaker) · [Team projects](#-team-projects) · [Building next](#-building-next) · [Experience](#-experience) · [More work](#-more-projects) · [Skills](#-skills)**
+**[Flagship](#-flagship-ringbreaker) · [Hackathon builds](#-hackathon-builds) · [Collaborations](#-collaborations) · [Building next](#-building-next) · [Experience](#-experience) · [Live stats](#-live-stats) · [Skills](#-skills)**
 
 </div>
 
@@ -16,10 +14,10 @@
 > I build ML, LLM and RAG systems in Python and PyTorch, and I'm looking for **AI/ML and software engineering internships**.
 > Right now I'm digging into **LLM security** (prompt injection, guardrails, measuring hallucination and retrieval quality in RAG) and building a three-project series of industry-style ML systems.
 
-<img src="assets/stats.svg" alt="3 hackathon builds, 3 roles, 1,200+ problems solved, 53 contests" width="100%">
+<img src="assets/stats.svg" alt="4 hackathon builds, 3 roles, 1,200+ problems solved, 53 contests" width="100%">
 
 ## 🔥 Flagship: RingBreaker
-<a href="https://github.com/Kushagra514/ringbreaker"><img src="assets/ringbreaker.svg" alt="RingBreaker: real-time money-laundering-ring detection" width="100%"></a>
+<a href="https://github.com/Kushagra514/ringbreaker"><img src="assets/flagship.svg" alt="RingBreaker: real-time money-laundering-ring detection" width="100%"></a>
 
 The first project of the series, built end to end and open source: from leakage-free features and a causal GNN, to a live
 Kafka → Redis → LightGBM service **whose scores match the offline pipeline exactly**, to ring mining and an investigator console.
@@ -27,25 +25,41 @@ What I'm proudest of is the discipline around it: strict temporal splits, thresh
 next to the number it qualifies, and a repo history you can read like a build log.
 **[Read the repo →](https://github.com/Kushagra514/ringbreaker)**
 
-## 🤝 Team projects
-Hackathon and collaborative builds, where I worked with other people on a shared codebase.
+<img src="assets/divider.svg" alt="" width="100%">
+
+## 🏆 Hackathon builds
+Team builds from hackathons, each on a shared codebase.
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/Kaushik142006/ASHA-Voice-Copilot"><img src="assets/asha.svg" alt="ASHA Voice Copilot"></a></td>
-<td width="50%" valign="top"><img src="assets/traceproof.svg" alt="TraceProof"></td>
+<td width="50%" valign="top"><a href="https://github.com/Kaushik142006/ASHA-Voice-Copilot"><img src="assets/asha.svg" alt="ASHA Voice Copilot" width="100%"></a></td>
+<td width="50%" valign="top"><img src="assets/traceproof.svg" alt="TraceProof" width="100%"></td>
 </tr>
 <tr>
 <td valign="top"><sub>Risk levels always come from a deterministic rule engine; AI services only turn speech into text, text into fields and questions into search filters. Flags only, does not diagnose; fictional data. Docker one-command demo, CI with a keyless smoke test. <a href="https://github.com/Kaushik142006/ASHA-Voice-Copilot">Code</a></sub></td>
-<td valign="top"><sub>Gemini proposes causes, plain code checks them against real traces, logs and events, and a human approves any fix. Built for CODERED'26 with two teammates; I own the backend (collectors, checks, Gemini loop, API). Private repo, happy to walk through it.</sub></td>
+<td valign="top"><sub>Built for CODERED'26 with two teammates; I own the backend (collectors, checks, Gemini loop, API). Private repo, happy to walk through it.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://team-nexe.onrender.com/"><img src="assets/nexen.svg" alt="Team NEXEN"></a></td>
-<td width="50%" valign="top"><a href="https://github.com/Kushagra514/Mech-v3"><img src="assets/mechai.svg" alt="MECH-AI"></a></td>
+<td width="50%" valign="top"><a href="https://team-nexe.onrender.com/"><img src="assets/nexen.svg" alt="Team NEXEN" width="100%"></a></td>
+<td width="50%" valign="top"><a href="https://github.com/Kushagra514/Mech-v3"><img src="assets/mechai.svg" alt="MECH-AI" width="100%"></a></td>
 </tr>
 <tr>
 <td valign="top"><sub>Chronological split with no leakage. The live dashboard is a historical backtest, not an operational system. <a href="https://team-nexe.onrender.com/">Live dashboard</a>. Private repo.</sub></td>
-<td valign="top"><sub>Local LLM (Ollama) writes build123d CAD code or fills templates; a Gradio UI runs a stress/strain/safety-factor simulation with scikit-learn models trained on manufacturing data. <a href="https://github.com/Kushagra514/Mech-v3">Code</a></sub></td>
+<td valign="top"><sub>A local LLM (Ollama) writes build123d CAD code or fills templates; a Gradio UI runs a stress, strain and safety-factor simulation with scikit-learn models trained on manufacturing data. <a href="https://github.com/Kushagra514/Mech-v3">Code</a></sub></td>
+</tr>
+</table>
+
+## 🤝 Collaborations
+Work with other people's repositories and teams.
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/BharathM-20/Ajji-Dadi"><img src="assets/dadi.svg" alt="Dadi" width="100%"></a></td>
+<td width="50%" valign="top"><a href="https://github.com/Spaceborn-Beyond-Autonomous/M0NARCH"><img src="assets/monarch.svg" alt="Monarch (Unitree H1)" width="100%"></a></td>
+</tr>
+<tr>
+<td valign="top"><sub>A clearly labelled scam-awareness simulation: a web demo, not a phone service, and it never claims a caller is a scammer. Language routes for Hindi, Hinglish, Kannada, Kanglish, English and Telugu; quality varies by language and needs native-speaker review. Repo owned by teammate <a href="https://github.com/BharathM-20">BharathM-20</a>, where I'm a collaborator. <a href="https://huggingface.co/spaces/kushagra123423/dadi-vs-digital-arrest">Live demo</a> · <a href="https://github.com/BharathM-20/Ajji-Dadi">Code</a></sub></td>
+<td valign="top"><sub>Simulation of the Unitree H1 humanoid doing pick-and-place and sorting, from my Spaceborn internship. <a href="https://github.com/Spaceborn-Beyond-Autonomous/M0NARCH">Code</a></sub></td>
 </tr>
 </table>
 
@@ -73,6 +87,22 @@ planned and have no code yet, so I won't claim results for them until they exist
 | [Prompt-injection work on a RAG pipeline](https://github.com/Kushagra514/rag-pipeline-extension) | A fork I'm extending to study how guardrails and answer evaluation handle prompt injection and ungrounded answers. | `FastAPI` `FAISS` `RAGAS` |
 
 <sub>Smaller learning projects: [backpropagation from scratch](https://github.com/Kushagra514/Backpropagation-from-scratch-Rumelhart-Hinton-Williams-1986-) (hand-derived gradients, checked against PyTorch autograd), a [GridWorld environment](https://github.com/Kushagra514/RL-grid-world-DQN) that I'm building toward a from-scratch DQN (in progress), and a [ROS 2 learning log](https://github.com/Kushagra514/Ros-Implementations) (URDF, RViz, custom nodes, lidar).</sub>
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+## 📡 Live stats
+<sub>Generated from my GitHub activity and refreshed daily by a workflow in this repo. Totals include private-repo commits; private repo names are never shown.</sub>
+
+<img src="assets/streaks.svg" alt="Commits, current streak, longest streak, best day" width="100%">
+<img src="assets/heatmap.svg" alt="Contribution matrix, last 12 months" width="100%">
+<img src="assets/activity.svg" alt="Weekly contribution activity" width="100%">
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="assets/languages.svg" alt="Language mix" width="100%"></td>
+<td width="50%" valign="top"><img src="assets/repos.svg" alt="Where the commits go" width="100%"></td>
+</tr>
+</table>
 
 ## 🧰 Skills
 <table>
@@ -116,8 +146,6 @@ planned and have no code yet, so I won't claim results for them until they exist
 **Robotics**
 <br>![ROS 2](https://img.shields.io/badge/ROS%202-22314E?style=flat-square&logo=ros&logoColor=white)
 ![Simulation](https://img.shields.io/badge/Simulation-Unitree%20H1-555?style=flat-square)
-
-<img src="assets/languages.svg" alt="Languages across my public repos" width="100%">
 
 </td>
 </tr>
