@@ -270,9 +270,9 @@ def flagship():
 
 def roadmap():
     h = 360
-    cols = [("RingBreaker", "Built, being hardened", GOLD, "01", "Laundering-ring detection on payment graphs: features, causal GNN, streaming service, ring mining, console."),
-            ("Downshift", "Planned", PURPLE, "02", "LLM quality at small-model cost: distil a large model, then a cascade that defers to it only when unsure."),
-            ("Encore", "Planned", PURPLE, "03", "Recommendation at scale: retrieval, ranking and re-ranking, plus a generative recommender on Yandex Yambda.")]
+    cols = [("RingBreaker", "Built, being hardened", GOLD, "01", "Real-time fraud-ring detection on payment graphs."),
+            ("Downshift", "Planned", PURPLE, "02", "LLM quality at small-model cost."),
+            ("Encore", "Planned", PURPLE, "03", "Recommendation systems at scale.")]
     cw, gap = 284, 24
     b = [f'<line x1="40" y1="42" x2="{W - 40}" y2="42" stroke="{LINE}" stroke-width="3" stroke-dasharray="3 9"/>']
     for i, (name, status, c, num, desc) in enumerate(cols):
@@ -325,12 +325,9 @@ def ai_security():
 
 
 def experience():
-    roles = [("Oct 2026 to now", "ROS and Simulation Intern", "Spaceborn · remote", GOLD,
-              "Simulated a Unitree H1 humanoid walking, avoiding obstacles and sorting objects. Built a reproducible trajectory-prediction evaluation for DERYK across three datasets. A constant-velocity baseline beat both learned models on every dataset and horizon, so I promoted none of them."),
-             ("Oct 2026 to now", "Founding Team Member", "Vyavahaar · remote", PINK,
-              "Voice-first Android app and FastAPI backend for senior citizens: Hindi and English voice commands, a one-tap 112 SOS button, and CI."),
-             ("Nov 2025 to Feb 2026", "AI/ML Intern", "LettrBlack · remote", PURPLE,
-              "Explored the team's AI/ML work as a beginner, learning the tools and the workflow.")]
+    roles = [("Oct 2026 to now", "ROS and Simulation Intern", "Spaceborn · remote", GOLD, "Simulation and ROS work on a Unitree H1 humanoid, plus evaluation pipelines for trajectory prediction."),
+             ("Oct 2026 to now", "Founding Team Member", "Vyavahaar · remote", PINK, "Voice-first Android app and FastAPI backend for senior citizens."),
+             ("Nov 2025 to Feb 2026", "AI/ML Intern", "LettrBlack · remote", PURPLE, "Early hands-on exposure to the team's AI/ML work.")]
     y, b = 0, []
     for date_, role, org, col, desc in roles:
         lines = wrap(desc, 17, 610)
@@ -615,9 +612,7 @@ def static_assets():
         "repo_asha": repo_card("ASHA-Voice-Copilot", "Voice-first assistant for ASHA health workers recording pregnancy home visits in five languages.", "TypeScript", [("Hackathon", G), ("Public", GREEN)]),
         "repo_mechai": repo_card("MECH-AI", "Describe a part in plain English: get a 3D model and a stress simulation backed by ML.", "Python", [("Hackathon", G), ("Public", GREEN)]),
         "repo_dadi": repo_card("Dadi", "A scam-awareness practice call: a multilingual grandmother decoy answers, a human decides.", "Python", [("Hackathon", G), ("Public", GREEN)]),
-        "repo_traceproof": repo_card("TraceProof", "AI incident investigation for Kubernetes: a model proposes, plain code verifies, a human approves.", "Python", [("Hackathon", G), ("Private", P)]),
-        "repo_nexen": repo_card("Team-NEXEN", "Rainfall post-processing for Smart India Hackathon 2026: regime classifier plus bias correction.", "Python", [("Hackathon", G), ("Private", P)]),
-        "roadmap": roadmap(), "aisecurity": ai_security(), "experience": experience(),
+        "roadmap": roadmap(), "experience": experience(),
     }
 
 
