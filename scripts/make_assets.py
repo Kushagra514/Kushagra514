@@ -653,7 +653,7 @@ PROJECTS = [
      [("93.8%", "accuracy, teacher level"), ("11–19%", "queries sent to the LLM"), ("5–8x", "fewer LLM FLOPs")],
      ["Qwen2.5", "LoRA", "MiniLM", "CRC", "FastAPI"], "shot_downshift.png", "#bc8cff", "Public", "slice"),
     ("claimsight", "ClaimSight", "Document AI · insurance", "Cashless health-claim decisions within IRDAI's 1-hour rule, every rupee cited.",
-     [("90%", "clean bills paid within 1%"), ("56%", "scanned bills within 1%"), ("24/24", "rules drafted right by a 7B LLM")],
+     [("90%", "clean bills paid within 1%"), ("56%", "scanned bills within 1%"), ("24/24", "Go Digit rules right, 7B LLM")],
      ["OCR", "Layout model", "SapBERT", "Rules"], "shot_claimsight.png", "#f0883e", "Private", "slice"),
     ("freshcast", "FreshCast", "Forecasting · operations", "Stock orders for 10-minute grocery stores when sell-outs hide true demand.",
      [("28.4%", "WAPE, vs 39.0% naive"), ("+57%", "profit vs heuristic"), ("35/35", "cost scenarios won")],
