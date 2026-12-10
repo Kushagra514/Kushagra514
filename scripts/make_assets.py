@@ -726,11 +726,10 @@ def intro():
          t(44, 118, "and measure them honestly: seeds, confidence intervals,", 20, "#c9d1d9"),
          t(44, 146, "and the negative results written down.", 20, "#c9d1d9"),
          t(44, 190, "B.E. Robotics & AI  ·  DSCE, Bengaluru  ·  2024–2028", 15, MU, 500)]
-    rows = [("NOW", "ClaimSight: AI for health claims"), ("FOCUS", "LLM serving, fraud graphs, forecasting"),
-            ("SEEKING", "AI/ML and software internships")]
+    rows = [("FOCUS", "AI security and generative AI (LLMs)"), ("SEEKING", "AI/ML and software internships")]
     b.append(f'<line x1="610" y1="40" x2="610" y2="{h - 40}" stroke="{LINE}"/>')
     for i, (k, v) in enumerate(rows):
-        y = 70 + i * 52
+        y = 92 + i * 64
         b.append(t(640, y, k, 12.5, "#58a6ff", 700, ls=1.6))
         b.append(t(640, y + 23, v, 16.5, TX, 500))
     return svg(W2, h, "".join(b))

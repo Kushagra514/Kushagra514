@@ -6,7 +6,7 @@
 <a href="https://codolio.com/profile/Kushu_12"><img src="assets/btn_codolio.svg" alt="Codolio: 1,200+ problems, 53 contests" height="46"></a>
 </p>
 
-<a href="https://www.linkedin.com/in/kushagra-tewari-536a92332"><img src="assets/intro.svg" alt="I build ML systems end to end and measure them honestly. B.E. Robotics and AI, Bengaluru. Now building ClaimSight. Seeking AI/ML and software internships." width="100%"></a>
+<a href="https://www.linkedin.com/in/kushagra-tewari-536a92332"><img src="assets/intro.svg" alt="I build ML systems end to end and measure them honestly. B.E. Robotics and AI, Bengaluru. Focus: AI security and generative AI. Seeking AI/ML and software internships." width="100%"></a>
 
 <br>
 
