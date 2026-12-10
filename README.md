@@ -22,8 +22,6 @@
 
 <a href="https://github.com/Kushagra514/encore"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/project_encore.svg?v=44cee8fd" alt="Encore: next-track recommendation on Yambda-50M. SASRec NDCG@10 0.137, 1.8x the paper; simple replay still best at 0.211" width="100%"></a>
 
-<p align="center"><sub>ClaimSight and TraceProof are private. Happy to walk through either on a call.</sub></p>
-
 <br>
 
 <img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/sec_hack.svg?v=b37baff3" alt="02 Hackathons" width="100%">
