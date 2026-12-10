@@ -604,16 +604,98 @@ def fetch_profile():
     return {"public_repos": u["public_repos"], "stars": sum(r["stargazerCount"] for r in repos if r["visibility"] == "PUBLIC")}
 
 
+
+def project_card(slug, title, kicker, tagline, metrics, stack, shot, accent, badge, fit="slice"):
+    """A 1000x400 project card: text, three metrics and stack on the left; the embedded screenshot on the right."""
+    import base64
+    W2, H2 = 1000, 400
+    raw = (OUT / shot).read_bytes()
+    mime = {"jpg": "image/jpeg", "png": "image/png", "svg": "image/svg+xml"}[shot.rsplit(".", 1)[1]]
+    uri = f"data:{mime};base64," + base64.b64encode(raw).decode()
+    defs = (f'<clipPath id="shot-{slug}"><rect x="536" y="62" width="432" height="306" rx="0"/></clipPath>'
+            f'<clipPath id="frame-{slug}"><rect x="536" y="36" width="432" height="332" rx="12"/></clipPath>'
+            f'<linearGradient id="bar-{slug}" x1="0" x2="1"><stop offset="0" stop-color="{accent}"/><stop offset="1" stop-color="{accent}" stop-opacity="0.15"/></linearGradient>')
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{H2 - 1}" rx="18" fill="{CARD}" stroke="{LINE}"/>',
+         f'<rect x="1" y="1" width="{W2 - 2}" height="4" rx="2" fill="url(#bar-{slug})"/>',
+         t(40, 62, kicker.upper(), 13, accent, 700, ls=1.6),
+         t(40, 108, title, 38, TX, 800)]
+    bw = 13 * 0.62 * len(badge) + 24
+    bx = 40 + 38 * 0.6 * len(title) + 16
+    bc = GREEN if badge == "Public" else MU
+    b.append(f'<rect x="{bx:.0f}" y="82" width="{bw:.0f}" height="26" rx="13" fill="{bc}" fill-opacity="0.12" stroke="{bc}" stroke-opacity="0.6"/>' + t(bx + bw / 2, 100, badge, 13, bc, 700, "middle"))
+    for i, ln in enumerate(wrap(tagline, 18, 460, 0.52)[:2]):
+        b.append(t(40, 146 + i * 26, ln, 18, "#c9d1d9"))
+    tw, tg, ty = 148, 12, 200
+    for i, (num, label) in enumerate(metrics):
+        x = 40 + i * (tw + tg)
+        b.append(f'<rect x="{x}" y="{ty}" width="{tw}" height="112" rx="12" fill="{BG}" stroke="{LINE}"/>')
+        b.append(t(x + 16, ty + 46, num, 30, accent, 800))
+        for j, ln in enumerate(wrap(label, 13.5, tw - 26, 0.53)[:2]):
+            b.append(t(x + 16, ty + 74 + j * 18, ln, 13.5, MU, 500))
+    x = 40
+    for tag in stack:
+        w = 12.5 * 0.62 * len(tag) + 22
+        if x + w > 500:
+            break
+        b.append(f'<rect x="{x:.0f}" y="334" width="{w:.0f}" height="28" rx="14" fill="none" stroke="{LINE}"/>' + t(x + w / 2, 353, tag, 12.5, "#c9d1d9", 600, "middle", mono=True))
+        x += w + 8
+    b.append(f'<g clip-path="url(#frame-{slug})"><rect x="536" y="36" width="432" height="332" fill="{BG}"/>'
+             f'<rect x="536" y="36" width="432" height="26" fill="#21262d"/>'
+             f'<circle cx="554" cy="49" r="5" fill="#f85149"/><circle cx="572" cy="49" r="5" fill="#d29922"/><circle cx="590" cy="49" r="5" fill="#3fb950"/>'
+             f'<image href="{uri}" x="536" y="62" width="432" height="306" preserveAspectRatio="{"xMidYMin slice" if fit == "slice" else "xMidYMid meet"}" clip-path="url(#shot-{slug})"/></g>'
+             f'<rect x="536.5" y="36.5" width="431" height="331" rx="12" fill="none" stroke="{LINE}"/>')
+    return svg(W2, H2, "".join(b), defs)
+
+
+PROJECTS = [
+    ("ringbreaker", "RingBreaker", "Fraud · graphs · streaming", "Real-time money-laundering ring detection on a live stream of payments.",
+     [("10K/s", "transactions scored per sec"), ("1.4 ms", "median latency"), ("7.5x", "fewer items to review")],
+     ["LightGBM", "GNN", "Kafka", "Redis", "FastAPI"], "shot_ringbreaker.jpg", "#58a6ff", "Public", "slice"),
+    ("downshift", "Downshift", "LLM serving · conformal", "A small model answers; a calibrated test sends only the risky queries to an LLM.",
+     [("93.8%", "accuracy, teacher level"), ("11–19%", "queries sent to the LLM"), ("5–8x", "fewer LLM FLOPs")],
+     ["Qwen2.5", "LoRA", "MiniLM", "CRC", "FastAPI"], "shot_downshift.png", "#bc8cff", "Public", "slice"),
+    ("claimsight", "ClaimSight", "Document AI · insurance", "Cashless health-claim decisions within IRDAI's 1-hour rule, every rupee cited.",
+     [("90%", "clean bills paid within 1%"), ("56%", "scanned bills within 1%"), ("24/24", "rules drafted right by a 7B LLM")],
+     ["OCR", "Layout model", "SapBERT", "Rules"], "shot_claimsight.png", "#f0883e", "Private", "slice"),
+    ("freshcast", "FreshCast", "Forecasting · operations", "Stock orders for 10-minute grocery stores when sell-outs hide true demand.",
+     [("28.4%", "WAPE, vs 39.0% naive"), ("+57%", "profit vs heuristic"), ("35/35", "cost scenarios won")],
+     ["LightGBM", "Chronos-2", "MIP", "Dagster"], "shot_freshcast.jpg", "#3fb950", "Public", "slice"),
+    ("traceproof", "TraceProof", "SRE · LLM agents", "Names the broken Kubernetes service and shows the trace, log or change that proves it.",
+     [("96", "unseen faults, blind test"), ("0", "wrong services named"), ("1", "false alarm in total")],
+     ["Gemini", "Kubernetes", "Jaeger", "React"], "shot_traceproof.jpg", "#f778ba", "Private", "slice"),
+    ("encore", "Encore", "Recommender systems", "Next-track recommendation on 46M real listening events from Yandex Music.",
+     [("0.137", "NDCG@10, our SASRec"), ("1.8x", "the paper's SASRec"), ("0.211", "simple replay, still best")],
+     ["SASRec", "EASE", "ALS", "PyTorch"], "shot_encore.png", "#39c5cf", "Public", "slice"),
+]
+
+
+def hack_card(slug, title, desc, lang, accent):
+    """A slim 1000x132 banner for a hackathon build."""
+    W2, H2 = 1000, 132
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{H2 - 1}" rx="16" fill="{CARD}" stroke="{LINE}"/>',
+         f'<rect x="1" y="16" width="4" height="{H2 - 32}" rx="2" fill="{accent}"/>',
+         t(36, 50, "HACKATHON BUILD", 12.5, accent, 700, ls=1.6),
+         t(36, 88, title, 30, TX, 800)]
+    for i, ln in enumerate(wrap(desc, 17, 520, 0.52)[:2]):
+        b.append(t(430, 62 + i * 26, ln, 17, "#c9d1d9"))
+    b.append(f'<circle cx="436" cy="{104}" r="6" fill="{LANG_COLORS.get(lang, accent)}"/>' + t(450, 109, lang, 14, MU, 600))
+    b.append(t(W2 - 36, 74, "→", 30, accent, 700, "end"))
+    return svg(W2, H2, "".join(b))
+
+
+HACKS = [
+    ("asha", "ASHA Voice Copilot", "Voice-first assistant for ASHA health workers recording pregnancy home visits in five languages.", "TypeScript", "#f778ba"),
+    ("mechai", "MECH-AI", "Describe a part in plain English: get a 3D model and a stress simulation backed by ML.", "Python", "#58a6ff"),
+    ("dadi", "Dadi", "A scam-awareness practice call: a multilingual grandmother decoy answers, a human decides.", "Python", "#f0883e"),
+]
+
 def static_assets():
     G, P = GOLD, PURPLE
+    cards = {f"project_{p[0]}": project_card(*p) for p in PROJECTS}
+    cards.update({f"hack_{h[0]}": hack_card(*h) for h in HACKS})
     return {
+        **cards,
         "header": wave_header(), "footer": wave_footer(),
-        "repo_ringbreaker": repo_card("ringbreaker", "Real-time laundering-ring detection on streaming payment graphs: ~10K txn/s at 1.4\u00a0ms p50, 7.5x fewer items to review.", "Python", [("Public", GREEN)]),
-        "repo_downshift": repo_card("downshift", "A 22M model answers, a conformal test escalates the rest to a 1.5B LLM: teacher-level accuracy with 11-19% escalated.", "Python", [("Public", GREEN)]),
-        "repo_claimsight": repo_card("claimsight", "Cashless health-claim decisions within IRDAI's 1-hour rule: document AI reads bills, a rules engine cites every clause.", "Python", [("In progress", ORANGE), ("Private", MU)]),
-        "repo_freshcast": repo_card("freshcast", "Stock orders for 10-minute grocery stores from censored sales: +57% profit vs a heuristic for 1-day shelf life.", "Python", [("Public", GREEN)]),
-        "repo_traceproof": repo_card("traceproof", "AI incident investigation for Kubernetes: names the broken service and shows the trace, log or change that proves it.", "Python", [("CODERED'26", G), ("Private", MU)]),
-        "repo_encore": repo_card("encore", "Next-track recommendation on Yandex's Yambda-50M: popularity, ALS, EASE and SASRec on a strict temporal split.", "Python", [("Public", GREEN)]),
 
     }
 
