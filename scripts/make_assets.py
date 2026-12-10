@@ -611,12 +611,12 @@ def static_assets():
         "repo_ringbreaker": repo_card("ringbreaker", "Real-time laundering-ring detection on streaming payment graphs: ~10K txn/s at 1.4\u00a0ms p50, 7.5x fewer items to review.", "Python", [("Flagship", G), ("Public", GREEN)]),
         "repo_downshift": repo_card("downshift", "A 22M model answers, a conformal test escalates the rest to a 1.5B LLM: teacher-level accuracy with 11-19% escalated.", "Python", [("Flagship", G), ("Public", GREEN)]),
         "repo_claimsight": repo_card("claimsight", "Cashless health-claim decisions within IRDAI's 1-hour rule: document AI reads bills, a rules engine cites every clause.", "Python", [("In progress", ORANGE), ("Private", MU)]),
-        "repo_freshcast": repo_card("freshcast", "Stock orders for 10-minute grocery stores from censored sales: +57% profit vs a heuristic for 1-day shelf life.", "Python", [("Flagship", G), ("Private", MU)]),
+        "repo_freshcast": repo_card("freshcast", "Stock orders for 10-minute grocery stores from censored sales: +57% profit vs a heuristic for 1-day shelf life.", "Python", [("Flagship", G), ("Public", GREEN)]),
         "repo_encore": repo_card("encore", "Next-track recommendation on Yandex's Yambda-50M: popularity, ALS, EASE and SASRec on a strict temporal split.", "Python", [("Flagship", G), ("Public", GREEN)]),
         "repo_asha": repo_card("ASHA-Voice-Copilot", "Voice-first assistant for ASHA health workers recording pregnancy home visits in five languages.", "TypeScript", [("Hackathon", G), ("Public", GREEN)]),
         "repo_mechai": repo_card("MECH-AI", "Describe a part in plain English: get a 3D model and a stress simulation backed by ML.", "Python", [("Hackathon", G), ("Public", GREEN)]),
         "repo_dadi": repo_card("Dadi", "A scam-awareness practice call: a multilingual grandmother decoy answers, a human decides.", "Python", [("Hackathon", G), ("Public", GREEN)]),
-        "experience": experience(),
+
     }
 
 
