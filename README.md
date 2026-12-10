@@ -28,7 +28,7 @@
 
 <img src="assets/sec_hack.svg" alt="02 Hackathons" width="100%">
 
-<img src="assets/project_traceproof.svg" alt="TraceProof: Hackathon (CODERED'26): AI incident investigation for Kubernetes. 0 wrong services across 96 blind faults (private repo)" width="100%">
+<img src="assets/project_traceproof.svg" alt="TraceProof: Hackathon build: AI incident investigation for Kubernetes. 0 wrong services across 96 blind faults (private repo)" width="100%">
 
 <a href="https://github.com/Kaushik142006/ASHA-Voice-Copilot"><img src="assets/hack_asha.svg" alt="ASHA Voice Copilot: voice-first assistant for ASHA health workers recording pregnancy home visits in five languages" width="100%"></a>
 <p align="center"><sub>Team on GitHub: <a href="https://github.com/Kaushik142006">Kaushik142006</a> · <a href="https://github.com/BharathM-20">BharathM-20</a> · <a href="https://github.com/Kushagra514">Kushagra514</a></sub></p>
