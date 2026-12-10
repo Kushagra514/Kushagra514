@@ -26,7 +26,7 @@
 
 <img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/sec_hack.svg?v=b37baff3" alt="02 Hackathons" width="100%">
 
-<img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/project_traceproof.svg?v=a8534021" alt="TraceProof: Hackathon build: AI incident investigation for Kubernetes. 0 wrong services across 96 blind faults (private repo; 24/24 policy rules drafted right on Go Digit)" width="100%">
+<img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/project_traceproof.svg?v=a8534021" alt="TraceProof: Hackathon build: AI incident investigation for Kubernetes. 0 wrong services across 96 blind faults (private repo)" width="100%">
 
 <a href="https://github.com/Kaushik142006/ASHA-Voice-Copilot"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/hack_asha.svg?v=07097473" alt="ASHA Voice Copilot: voice-first assistant for ASHA health workers recording pregnancy home visits in five languages" width="100%"></a>
 <p align="center"><sub>Team on GitHub: <a href="https://github.com/Kaushik142006">Kaushik142006</a> · <a href="https://github.com/BharathM-20">BharathM-20</a> · <a href="https://github.com/Kushagra514">Kushagra514</a></sub></p>
