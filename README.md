@@ -22,32 +22,80 @@
 - 🧮 Problem solving: 1,200+ problems across LeetCode, CodeChef, Codeforces and GeeksforGeeks, 53 contests ([Codolio profile](https://codolio.com/profile/Kushu_12)).
 - 📫 Reach me at [kushagratewari.eng@gmail.com](mailto:kushagratewari.eng@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/kushagra-tewari-536a92332). I'm looking for **AI/ML and software engineering internships**
 
-## 🚀 Flagship projects
+## 🚀 Selected projects
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/Kushagra514/ringbreaker"><img src="assets/repo_ringbreaker.svg" alt="RingBreaker: real-time laundering-ring detection" width="100%"></a></td>
-<td width="50%" valign="top"><a href="https://github.com/Kushagra514/downshift"><img src="assets/repo_downshift.svg" alt="Downshift: LLM distillation and conformal cascade" width="100%"></a></td>
+<td width="42%" valign="top"><a href="https://github.com/Kushagra514/ringbreaker"><img src="assets/repo_ringbreaker.svg" alt="RingBreaker: real-time laundering-ring detection" width="100%"></a></td>
+<td width="58%" valign="top">
+
+**Problem:** Spot mule accounts and money-laundering rings in a live stream of payments, within milliseconds.
+
+**What I built:** Leakage-free graph features, a causal temporal GNN and LightGBM; a Kafka → Redis → FastAPI scoring service; ring mining with cycle search; SHAP reasons and an investigator console.
+
+**Result:** ~10K transactions/s at 1.4 ms p50, streaming scores bit-identical to offline, 7.5x fewer items for an analyst to review.
+
+`LightGBM` `PyTorch GNN` `Kafka API` `Redis` `FastAPI` `Docker`
+
+</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="assets/repo_claimsight.svg" alt="ClaimSight: cashless health-claim decisions (private repo)" width="100%"></td>
-<td width="50%" valign="top"><a href="https://github.com/Kushagra514/freshcast"><img src="assets/repo_freshcast.svg" alt="FreshCast: stock ordering for dark stores" width="100%"></a></td>
+<td width="42%" valign="top"><a href="https://github.com/Kushagra514/downshift"><img src="assets/repo_downshift.svg" alt="Downshift: LLM distillation and conformal cascade" width="100%"></a></td>
+<td width="58%" valign="top">
+
+**Problem:** Serve intent classification at small-model cost without losing the big model's accuracy.
+
+**What I built:** A LoRA-tuned Qwen2.5-1.5B teacher, a 22M MiniLM student, and a Conformal Risk Control threshold that decides when to escalate, with a guaranteed error target; FastAPI service and drift tests.
+
+**Result:** 93.8% accuracy at a 2–3% error target, matching the teacher while escalating only 11–19% of queries (5–8x fewer teacher FLOPs).
+
+`Qwen2.5 + LoRA` `MiniLM` `conformal prediction` `FastAPI`
+
+</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://github.com/Kushagra514/encore"><img src="assets/repo_encore.svg" alt="Encore: next-track recommendation on Yambda-50M" width="100%"></a></td>
-<td width="50%" valign="middle" align="center"><sub>ClaimSight is a private repo while it is being built.<br>Happy to walk through the code on a call.</sub></td>
+<td width="42%" valign="top"><img src="assets/repo_claimsight.svg" alt="ClaimSight: cashless health-claim decisions (private repo)" width="100%"></td>
+<td width="58%" valign="top">
+
+**Problem:** Decide cashless health-insurance claims within IRDAI's 1-hour rule, from scanned hospital bills.
+
+**What I built:** OCR plus a learned layout transformer to read bills, SapBERT to map diagnoses to ICD-10, and a deterministic policy engine where every deducted rupee cites its clause; a local 7B model drafts rules from policy PDFs.
+
+**Result:** 90% of clean and 56% of scanned bills paid within 1%; drafted rules 24/24 correct on Go Digit's wording. In progress; private repo, happy to walk through it.
+
+`RapidOCR` `layout transformer` `SapBERT` `local LLM` `rules engine`
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="https://github.com/Kushagra514/freshcast"><img src="assets/repo_freshcast.svg" alt="FreshCast: stock ordering for dark stores" width="100%"></a></td>
+<td width="58%" valign="top">
+
+**Problem:** Order perishables for 10-minute grocery stores when sell-outs hide true demand.
+
+**What I built:** Recovered demand during stockouts, a LightGBM / N-HiTS / Chronos-2 forecast blend with conformal ranges, cost-tuned order levels, a capacity-aware integer program and a FIFO expiry simulator; Dagster, MLflow and FastAPI.
+
+**Result:** 28.4% WAPE vs 39.0% for a seasonal naive forecast; +57% profit vs a heuristic at 1-day shelf life.
+
+`LightGBM` `N-HiTS` `Chronos-2` `MIP` `Dagster` `MLflow`
+
+</td>
+</tr>
+<tr>
+<td width="42%" valign="top"><a href="https://github.com/Kushagra514/encore"><img src="assets/repo_encore.svg" alt="Encore: next-track recommendation on Yambda-50M" width="100%"></a></td>
+<td width="58%" valign="top">
+
+**Problem:** Recommend the next track from 46M real listening events on Yandex Music.
+
+**What I built:** A strict global temporal split matching the dataset's benchmark; popularity, recency replay, ALS, EASE and SASRec, with several seeds and confidence intervals.
+
+**Result:** Baselines match the paper; a simple recency-replay baseline (NDCG@10 0.211) still beats SASRec (0.137), and the README explains why.
+
+`ALS` `EASE` `SASRec` `PyTorch`
+
+</td>
 </tr>
 </table>
-
-### 📈 Headline results
-
-| Project | Problem | Result | Built with |
-|---|---|---|---|
-| **[RingBreaker](https://github.com/Kushagra514/ringbreaker)** | Spot mule accounts and laundering rings in a live payment stream | ~10K txn/s at 1.4 ms p50; streaming scores bit-identical to offline; 7.5x fewer items to review | `LightGBM` `temporal GNN` `Kafka API` `Redis` `FastAPI` |
-| **[Downshift](https://github.com/Kushagra514/downshift)** | Answer queries at small-model cost without giving up accuracy | 93.8% at a 2–3% error target, matching the 1.5B teacher while escalating 11–19% (5–8x fewer teacher FLOPs) | `Qwen2.5 + LoRA` `MiniLM` `conformal risk control` `FastAPI` |
-| **ClaimSight** · in progress | Decide cashless health claims within IRDAI's 1-hour rule | 90% of clean / 56% of scanned bills paid within 1%; a 7B model drafts policy rules, 24/24 right on Go Digit | `OCR` `layout transformer` `SapBERT` `local LLM` `rules engine` |
-| **[FreshCast](https://github.com/Kushagra514/freshcast)** | Order perishables for 10-minute grocery stores when sell-outs hide demand | 28.4% WAPE vs 39.0% seasonal naive; +57% profit vs a heuristic at 1-day shelf life | `LightGBM` `N-HiTS` `Chronos-2` `MIP` `Dagster` |
-| **[Encore](https://github.com/Kushagra514/encore)** | Recommend the next track on Yandex's Yambda-50M | Strict temporal split and paper-matched baselines; a recency-replay baseline (NDCG@10 0.211) still beats SASRec (0.137) | `ALS` `EASE` `SASRec` `PyTorch` |
 
 <details>
 <summary><b>🏆 Hackathon builds</b></summary>
