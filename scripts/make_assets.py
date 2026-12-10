@@ -667,24 +667,38 @@ PROJECTS = [
 ]
 
 
-def hack_card(slug, title, desc, lang, accent):
-    """A slim 1000x132 banner for a hackathon build."""
-    W2, H2 = 1000, 132
-    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{H2 - 1}" rx="16" fill="{CARD}" stroke="{LINE}"/>',
-         f'<rect x="1" y="16" width="4" height="{H2 - 32}" rx="2" fill="{accent}"/>',
-         t(36, 50, "HACKATHON BUILD", 12.5, accent, 700, ls=1.6),
-         t(36, 88, title, 30, TX, 800)]
-    for i, ln in enumerate(wrap(desc, 17, 520, 0.52)[:2]):
-        b.append(t(430, 62 + i * 26, ln, 17, "#c9d1d9"))
-    b.append(f'<circle cx="436" cy="{104}" r="6" fill="{LANG_COLORS.get(lang, accent)}"/>' + t(450, 109, lang, 14, MU, 600))
-    b.append(t(W2 - 36, 74, "→", 30, accent, 700, "end"))
-    return svg(W2, H2, "".join(b))
+def hack_card(slug, title, desc, stack, shot, accent, event="Hackathon build"):
+    """A 1000x330 hackathon card: text on the left, the app's frontend on the right."""
+    import base64
+    W2, H2 = 1000, 330
+    uri = "data:image/jpeg;base64," + base64.b64encode((OUT / shot).read_bytes()).decode()
+    defs = (f'<clipPath id="hs-{slug}"><rect x="536" y="62" width="432" height="236"/></clipPath>'
+            f'<clipPath id="hf-{slug}"><rect x="536" y="36" width="432" height="262" rx="12"/></clipPath>')
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{H2 - 1}" rx="18" fill="{CARD}" stroke="{LINE}"/>',
+         f'<rect x="1" y="40" width="4" height="{H2 - 80}" rx="2" fill="{accent}"/>',
+         t(40, 66, event.upper(), 13, accent, 700, ls=1.6), t(40, 112, title, 36, TX, 800)]
+    for i, ln in enumerate(wrap(desc, 18, 450, 0.52)[:3]):
+        b.append(t(40, 154 + i * 27, ln, 18, "#c9d1d9"))
+    x = 40
+    for tag in stack:
+        w = 12.5 * 0.62 * len(tag) + 22
+        b.append(f'<rect x="{x:.0f}" y="260" width="{w:.0f}" height="28" rx="14" fill="none" stroke="{LINE}"/>' + t(x + w / 2, 279, tag, 12.5, "#c9d1d9", 600, "middle", mono=True))
+        x += w + 8
+    b.append(f'<g clip-path="url(#hf-{slug})"><rect x="536" y="36" width="432" height="262" fill="{BG}"/>'
+             f'<rect x="536" y="36" width="432" height="26" fill="#21262d"/>'
+             f'<circle cx="554" cy="49" r="5" fill="#f85149"/><circle cx="572" cy="49" r="5" fill="#d29922"/><circle cx="590" cy="49" r="5" fill="#3fb950"/>'
+             f'<image href="{uri}" x="536" y="62" width="432" height="236" preserveAspectRatio="xMinYMin slice" clip-path="url(#hs-{slug})"/></g>'
+             f'<rect x="536.5" y="36.5" width="431" height="261" rx="12" fill="none" stroke="{LINE}"/>')
+    return svg(W2, H2, "".join(b), defs)
 
 
 HACKS = [
-    ("asha", "ASHA Voice Copilot", "Voice-first assistant for ASHA health workers recording pregnancy home visits in five languages.", "TypeScript", "#f778ba"),
-    ("mechai", "MECH-AI", "Describe a part in plain English: get a 3D model and a stress simulation backed by ML.", "Python", "#58a6ff"),
-    ("dadi", "Dadi", "A scam-awareness practice call: a multilingual grandmother decoy answers, a human decides.", "Python", "#f0883e"),
+    ("asha", "ASHA Voice Copilot", "Voice-first assistant for ASHA health workers: speak a pregnancy home visit in five languages; urgent cases reach the nurse.",
+     ["Next.js", "TypeScript", "Supabase"], "shot_asha.jpg", "#f778ba"),
+    ("mechai", "MECH-AI", "Describe a part in plain English or upload a drawing: get parametric 3D CAD, then check stress and safety factor under load.",
+     ["Python", "build123d", "Gradio", "CalculiX"], "shot_mechai.jpg", "#58a6ff"),
+    ("dadi", "Dadi", "A scam-awareness practice call: a grandmother persona answers in Hindi and Hinglish and slows the caller down, while a human stays in control.",
+     ["Python", "Speech AI", "Hinglish"], "shot_dadi.jpg", "#f0883e"),
 ]
 
 
