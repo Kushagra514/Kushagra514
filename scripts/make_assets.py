@@ -658,7 +658,7 @@ PROJECTS = [
     ("freshcast", "FreshCast", "Forecasting · operations", "Stock orders for 10-minute grocery stores when sell-outs hide true demand.",
      [("28.4%", "WAPE, vs 39.0% naive"), ("+57%", "profit vs heuristic"), ("35/35", "cost scenarios won")],
      ["LightGBM", "Chronos-2", "MIP", "Dagster"], "shot_freshcast.jpg", "#3fb950", "Public", "slice"),
-    ("traceproof", "TraceProof", "Hackathon · CODERED'26", "Names the broken Kubernetes service and shows the trace, log or change that proves it.",
+    ("traceproof", "TraceProof", "Hackathon build", "Names the broken Kubernetes service and shows the trace, log or change that proves it.",
      [("96", "unseen faults, blind test"), ("0", "wrong services named"), ("1", "false alarm in total")],
      ["Gemini", "Kubernetes", "Jaeger", "React"], "shot_traceproof.jpg", "#f778ba", "Private", "slice"),
     ("encore", "Encore", "Recommender systems", "Next-track recommendation on 46M real listening events from Yandex Music.",
