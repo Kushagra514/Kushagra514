@@ -568,20 +568,18 @@ CUP = "M7 4h10v5a5 5 0 0 1-10 0V4z M7 6H4a3 3 0 0 0 3 4 M17 6h3a3 3 0 0 1-3 4 M1
 
 
 def trophies(commits, best, repos):
-    items = [(f"{commits}", "Commits", "last 12 months"), ("5", "Hackathons", "team builds"), ("53", "Contests", "competitive coding"),
-             ("1,200+", "Problems", "four platforms"), (f"{best} days", "Longest streak", "last 12 months"), (f"{repos}", "Public repos", "on GitHub")]
-    gap = 12
-    cw = (W - gap * 5) / 6
-    h = 176
-    b = []
-    for i, (val, lab, sub) in enumerate(items):
-        x = i * (cw + gap)
-        b.append(f'<rect x="{x:.1f}" y="0" width="{cw:.1f}" height="{h}" rx="12" fill="{CARD}" stroke="{LINE}"/>')
-        b.append(f'<g transform="translate({x + cw / 2 - 22:.1f},18) scale(1.85)" fill="{GOLD}" fill-opacity="0.18" stroke="{GOLD}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{CUP}"/></g>')
-        b.append(t(x + cw / 2, 100, val, 24 if len(val) < 7 else 20, TX, 800, "middle"))
-        b.append(t(x + cw / 2, 128, lab, 15, GOLD, 700, "middle"))
-        b.append(t(x + cw / 2, 150, sub, 12.5, MU, 500, "middle"))
-    return svg(W, h, "".join(b))
+    items = [(f"{commits}", "commits this year"), ("5", "hackathons"), ("53", "contests"),
+             ("1,200+", "problems solved"), (f"{best}d", "longest streak"), (f"{repos}", "public repos")]
+    W2, h = 1000, 120
+    cw = W2 / 6
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{h - 1}" rx="16" fill="{CARD}" stroke="{LINE}"/>']
+    for i, (val, lab) in enumerate(items):
+        x = i * cw
+        if i:
+            b.append(f'<line x1="{x:.1f}" y1="30" x2="{x:.1f}" y2="{h - 30}" stroke="{LINE}"/>')
+        b.append(t(x + cw / 2, 62, val, 30, TX, 800, "middle"))
+        b.append(t(x + cw / 2, 88, lab, 14, MU, 500, "middle"))
+    return svg(W2, h, "".join(b))
 
 
 def stats_card(cc, prof):
@@ -660,7 +658,7 @@ PROJECTS = [
     ("freshcast", "FreshCast", "Forecasting · operations", "Stock orders for 10-minute grocery stores when sell-outs hide true demand.",
      [("28.4%", "WAPE, vs 39.0% naive"), ("+57%", "profit vs heuristic"), ("35/35", "cost scenarios won")],
      ["LightGBM", "Chronos-2", "MIP", "Dagster"], "shot_freshcast.jpg", "#3fb950", "Public", "slice"),
-    ("traceproof", "TraceProof", "SRE · LLM agents", "Names the broken Kubernetes service and shows the trace, log or change that proves it.",
+    ("traceproof", "TraceProof", "Hackathon · CODERED'26", "Names the broken Kubernetes service and shows the trace, log or change that proves it.",
      [("96", "unseen faults, blind test"), ("0", "wrong services named"), ("1", "false alarm in total")],
      ["Gemini", "Kubernetes", "Jaeger", "React"], "shot_traceproof.jpg", "#f778ba", "Private", "slice"),
     ("encore", "Encore", "Recommender systems", "Next-track recommendation on 46M real listening events from Yandex Music.",
@@ -689,10 +687,72 @@ HACKS = [
     ("dadi", "Dadi", "A scam-awareness practice call: a multilingual grandmother decoy answers, a human decides.", "Python", "#f0883e"),
 ]
 
+
+def section(num, title, note=""):
+    W2, h = 1000, 70
+    b = [t(0, 44, num, 15, "#58a6ff", 700, mono=True), t(42, 46, title, 28, TX, 800)]
+    lx = 42 + 28 * 0.58 * len(title) + 24
+    b.append(f'<line x1="{lx:.0f}" y1="37" x2="{W2 if not note else W2 - 12 * 0.6 * len(note) - 20:.0f}" y2="37" stroke="{LINE}"/>')
+    if note:
+        b.append(t(W2, 42, note, 13, MU, 500, "end"))
+    return svg(W2, h, "".join(b))
+
+
+def link_button(label, accent):
+    w, h = 176, 46
+    b = [f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="23" fill="{CARD}" stroke="{LINE}"/>',
+         f'<circle cx="26" cy="23" r="5" fill="{accent}"/>', t(42, 29, label, 16, TX, 600), t(w - 22, 29, "↗", 16, MU, 600, "end")]
+    return svg(w, h, "".join(b))
+
+
+def intro():
+    W2, h = 1000, 230
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{h - 1}" rx="18" fill="{CARD}" stroke="{LINE}"/>',
+         t(44, 78, "I build ML systems end to end", 30, TX, 800),
+         t(44, 118, "and measure them honestly: seeds, confidence intervals,", 20, "#c9d1d9"),
+         t(44, 146, "and the negative results written down.", 20, "#c9d1d9"),
+         t(44, 190, "B.E. Robotics & AI  ·  DSCE, Bengaluru  ·  2024–2028", 15, MU, 500)]
+    rows = [("NOW", "ClaimSight: AI for health claims"), ("FOCUS", "LLM serving, fraud graphs, forecasting"),
+            ("SEEKING", "AI/ML and software internships")]
+    b.append(f'<line x1="610" y1="40" x2="610" y2="{h - 40}" stroke="{LINE}"/>')
+    for i, (k, v) in enumerate(rows):
+        y = 70 + i * 52
+        b.append(t(640, y, k, 12.5, "#58a6ff", 700, ls=1.6))
+        b.append(t(640, y + 23, v, 16.5, TX, 500))
+    return svg(W2, h, "".join(b))
+
+
+TOOLKIT = [
+    ("Modelling", "#58a6ff", ["PyTorch", "LightGBM", "Graph neural nets", "scikit-learn", "Conformal prediction"]),
+    ("LLMs", "#bc8cff", ["Hugging Face", "LoRA / QLoRA", "Distillation", "RAG + FAISS", "Ollama"]),
+    ("Systems", "#3fb950", ["FastAPI", "Kafka / Redpanda", "Redis", "Docker", "Kubernetes"]),
+    ("Data & MLOps", "#f0883e", ["SQL", "Dagster", "MLflow", "Prometheus", "C++ · Java · TS"]),
+]
+
+
+def toolkit():
+    W2, h = 1000, 250
+    cw = W2 / 4
+    b = [f'<rect x="0.5" y="0.5" width="{W2 - 1}" height="{h - 1}" rx="18" fill="{CARD}" stroke="{LINE}"/>']
+    for i, (head, col, items) in enumerate(TOOLKIT):
+        x = i * cw + 36
+        if i:
+            b.append(f'<line x1="{i * cw:.0f}" y1="32" x2="{i * cw:.0f}" y2="{h - 32}" stroke="{LINE}"/>')
+        b.append(f'<rect x="{x}" y="38" width="22" height="4" rx="2" fill="{col}"/>')
+        b.append(t(x, 72, head, 18, TX, 700))
+        for j, it in enumerate(items):
+            b.append(t(x, 110 + j * 27, it, 17, "#c9d1d9", 500))
+    return svg(W2, h, "".join(b))
+
 def static_assets():
     G, P = GOLD, PURPLE
     cards = {f"project_{p[0]}": project_card(*p) for p in PROJECTS}
     cards.update({f"hack_{h[0]}": hack_card(*h) for h in HACKS})
+    cards.update({"intro": intro(), "toolkit": toolkit(),
+                  "sec_work": section("01", "Selected work", "click a card for the repo"), "sec_hack": section("02", "Hackathons", "team builds"),
+                  "sec_tools": section("03", "Toolkit"), "sec_github": section("04", "On GitHub", "updated daily"),
+                  "btn_linkedin": link_button("LinkedIn", "#0a66c2"), "btn_email": link_button("Email", "#f85149"),
+                  "btn_codolio": link_button("Codolio", "#f0883e")})
     return {
         **cards,
         "header": wave_header(), "footer": wave_footer(),
