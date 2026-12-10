@@ -797,9 +797,10 @@ if __name__ == "__main__":
         print("wrote", name)
     # Fingerprint every asset link in the README so browsers and GitHub's cache fetch a changed image at once.
     import hashlib, re
+    RAW = f"https://raw.githubusercontent.com/{LOGIN}/{LOGIN}/main/assets"
     readme = OUT.parent / "README.md"
     def _stamp(m):
         f = OUT / m.group(1)
         v = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else None
-        return f'src="assets/{m.group(1)}' + (f'?v={v}"' if v else '"')
-    readme.write_text(re.sub(r'src="assets/([\w.-]+)(?:\?v=\w+)?"', _stamp, readme.read_text()))
+        return f'src="{RAW}/{m.group(1)}' + (f'?v={v}"' if v else '"')
+    readme.write_text(re.sub(r'src="(?:assets|' + re.escape(RAW) + r')/([\w.-]+)(?:\?v=\w+)?"', _stamp, readme.read_text()))
