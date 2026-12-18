@@ -49,6 +49,6 @@
 
 <a href="https://github.com/Kushagra514?tab=repositories"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/trophies.svg?v=e030ce8a" alt="Commits this year, hackathons, contests, problems solved, longest streak, public repos" width="100%"></a>
 
-<a href="https://github.com/Kushagra514"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/heatmap.svg?v=a5e84c8a" alt="Contribution map, last 12 months" width="100%"></a>
+<a href="https://github.com/Kushagra514"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/heatmap.svg?v=bd1a117b" alt="Contribution map, last 12 months" width="100%"></a>
 
 <a href="mailto:kushagratewari.eng@gmail.com"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/footer.svg?v=a31dbe24" alt="Thanks for stopping by" width="100%"></a>
