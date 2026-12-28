@@ -47,8 +47,8 @@
 
 <img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/sec_github.svg?v=a19d9395" alt="04 On GitHub" width="100%">
 
-<a href="https://github.com/Kushagra514?tab=repositories"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/trophies.svg?v=e1582289" alt="Commits this year, hackathons, contests, problems solved, longest streak, public repos" width="100%"></a>
+<a href="https://github.com/Kushagra514?tab=repositories"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/trophies.svg?v=f9734f06" alt="Commits this year, hackathons, contests, problems solved, longest streak, public repos" width="100%"></a>
 
-<a href="https://github.com/Kushagra514"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/heatmap.svg?v=558ece8c" alt="Contribution map, last 12 months" width="100%"></a>
+<a href="https://github.com/Kushagra514"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/heatmap.svg?v=48f53c32" alt="Contribution map, last 12 months" width="100%"></a>
 
 <a href="mailto:kushagratewari.eng@gmail.com"><img src="https://raw.githubusercontent.com/Kushagra514/Kushagra514/main/assets/footer.svg?v=a31dbe24" alt="Thanks for stopping by" width="100%"></a>
